@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breaking Bad - Blue Empire</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101812;color:white;font-family:Arial;text-align:center}
+header{padding:18px;background:#16251b}
+h1{color:#63d98a;font-size:23px}
+#game{width:100%;height:65vh;background:#b69b61;display:block}
+.info{padding:12px;background:#17251c}
+button{padding:13px 22px;margin:5px;border:0;border-radius:8px;background:#29834d;color:white;font-size:17px}
+</style>
+</head>
+<body>
+<header>
+<h1>BREAKING BAD</h1>
+<div>BLUE EMPIRE</div>
+</header>
+<canvas id="game"></canvas>
+<div class="info">
+<div id="stats">Money: $500 | Reputation: 0</div>
+<p id="mission">MISSION 01: Explore Albuquerque</p>
+<button onclick="mission()">START MISSION</button>
+<div>
+<button ontouchstart="move(-1)" ontouchend="move(0)" onclick="move(-1)">◀</button>
+<button ontouchstart="move(1)" ontouchend="move(0)" onclick="move(1)">▶</button>
+<button onclick="accelerate()">DRIVE</button>
+</div>
+</div>
+<script>
+const c=document.getElementById('game');
+const ctx=c.getContext('2d');
+let x=180,y=260,speed=0,money=500,rep=0;
+let direction=0,started=false;
+function resize(){
+c.width=c.clientWidth;
+c.height=c.clientHeight;
+}
+window.addEventListener('resize',resize);
+resize();
+function draw(){
+ctx.fillStyle='#b69b61';
+ctx.fillRect(0,0,c.width,c.height);
+ctx.fillStyle='#55534b';
+ctx.fillRect(0,90,c.width,180);
+ctx.strokeStyle='#e6d69a';
+ctx.setLineDash([30,25]);
+ctx.beginPath();ctx.moveTo(0,225);ctx.lineTo(c.width,225);ctx.stroke();
+ctx.setLineDash([]);
+for(let i=0;i<8;i++){
+ctx.fillStyle='#36503a';
+ctx.fillRect(i*90+10,25,35,45);
+ctx.fillRect(i*90+10,300,35,45);
+}
+ctx.fillStyle='#202c27';
+ctx.fillRect(x,y,48,27);
+ctx.fillStyle='#a8c7d4';
+ctx.fillRect(x+8,y+4,12,8);
+ctx.fillRect(x+30,y+4,12,8);
+ctx.fillStyle='white';
+ctx.font='13px Arial';
+ctx.fillText('WALTER',x-5,y-10);
+if(started){
+ctx.fillStyle='#fff';
+ctx.fillText('MISSION ACTIVE',10,25);
+}
+requestAnimationFrame(draw);
+}
+function move(d){direction=d;}
+function accelerate(){
+x+=direction*12;
+if(direction===0)x+=5;
+x=Math.max(0,Math.min(c.width-48,x));
+}
+function mission(){
+started=true;
+money+=250;
+rep+=10;
+document.getElementById('stats').innerText=
+'Money: $'+money+' | Reputation: '+rep;
+document.getElementById('mission').innerText=
+'MISSION COMPLETE! NEW MISSION UNLOCKED';
+}
+draw();
+</script>
+</body>
+</html>
